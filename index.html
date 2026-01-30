@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Butter & Crust – Weekend Breakfast, Delivered</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FDF8F0;
+            --butter: #F5E6C8;
+            --warm-brown: #3D2E1F;
+            --soft-brown: #5C4A3A;
+            --white: #FFFFFF;
+            --accent: #C4913F;
+            --text: #4A3F35;
+            --light-line: #E8DDD0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            background-color: var(--cream);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 17px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 500;
+            line-height: 1.25;
+            color: var(--warm-brown);
+        }
+
+        a {
+            color: var(--warm-brown);
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Nav - simple and small */
+        .nav {
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Lora', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--warm-brown);
+            text-decoration: none;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            text-decoration: none;
+            color: var(--soft-brown);
+        }
+
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+
+        .nav-cta {
+            background: var(--warm-brown);
+            color: var(--cream);
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Hero - centered, personal */
+        .hero {
+            text-align: center;
+            padding: 60px 24px 80px;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .hero-doodle {
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 2.75rem);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-sub {
+            font-size: 1.15rem;
+            color: var(--soft-brown);
+            margin-bottom: 32px;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: var(--warm-brown);
+            color: var(--cream);
+            padding: 14px 32px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .hero-note {
+            margin-top: 14px;
+            font-size: 0.9rem;
+            color: var(--soft-brown);
+        }
+
+        /* Divider */
+        .divider {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .divider svg {
+            width: 120px;
+            height: auto;
+        }
+
+        /* Section styling */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--soft-brown);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        /* How it works - simple stacked */
+        .how-it-works {
+            background: var(--white);
+            border-top: 1px solid var(--light-line);
+            border-bottom: 1px solid var(--light-line);
+        }
+
+        .step {
+            padding: 32px 0;
+            border-bottom: 1px solid var(--light-line);
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+
+        .step:last-child {
+            border-bottom: none;
+        }
+
+        .step-icon {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+        }
+
+        .step-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .step-content p {
+            color: var(--soft-brown);
+            font-size: 0.95rem;
+        }
+
+        /* What's in it - simple list style */
+        .whats-inside-list {
+            list-style: none;
+        }
+
+        .whats-inside-list li {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--light-line);
+            display: flex;
+            gap: 16px;
+            align-items: baseline;
+        }
+
+        .whats-inside-list li:first-child {
+            border-top: 1px solid var(--light-line);
+        }
+
+        .item-name {
+            font-family: 'Lora', serif;
+            font-weight: 500;
+            color: var(--warm-brown);
+            min-width: 140px;
+        }
+
+        .item-desc {
+            color: var(--soft-brown);
+            font-size: 0.95rem;
+        }
+
+        /* Callout box */
+        .callout {
+            background: var(--butter);
+            border-radius: 8px;
+            padding: 32px;
+            margin: 48px 0;
+            text-align: center;
+        }
+
+        .callout-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .callout h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .callout p {
+            color: var(--soft-brown);
+            font-size: 0.95rem;
+        }
+
+        /* Testimonials - simple quotes */
+        .testimonials-section {
+            background: var(--white);
+            border-top: 1px solid var(--light-line);
+            border-bottom: 1px solid var(--light-line);
+        }
+
+        .testimonial {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--light-line);
+            text-align: center;
+        }
+
+        .testimonial:last-child {
+            border-bottom: none;
+        }
+
+        .testimonial-quote {
+            font-family: 'Lora', serif;
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--warm-brown);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-size: 0.9rem;
+            color: var(--soft-brown);
+        }
+
+        /* Promise section - casual list */
+        .promise-intro {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .promise-intro h2 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: 8px;
+        }
+
+        .promise-list {
+            list-style: none;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .promise-list li {
+            padding: 12px 0;
+            padding-left: 32px;
+            position: relative;
+            color: var(--soft-brown);
+        }
+
+        .promise-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Founder section */
+        .founder-section {
+            background: var(--butter);
+            border-radius: 8px;
+            padding: 48px 32px;
+            margin: 60px auto;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .founder-section h2 {
+            font-size: 1.35rem;
+            margin-bottom: 20px;
+        }
+
+        .founder-section p {
+            color: var(--soft-brown);
+            margin-bottom: 16px;
+        }
+
+        .founder-sig {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            color: var(--warm-brown);
+            margin-top: 24px;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            text-align: center;
+            padding: 80px 24px;
+        }
+
+        .final-cta h2 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: 12px;
+        }
+
+        .final-cta p {
+            color: var(--soft-brown);
+            margin-bottom: 24px;
+        }
+
+        .final-cta-btn {
+            display: inline-block;
+            background: var(--warm-brown);
+            color: var(--cream);
+            padding: 14px 32px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Footer - simple */
+        .footer {
+            border-top: 1px solid var(--light-line);
+            padding: 40px 24px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Lora', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--warm-brown);
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: var(--soft-brown);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-tagline {
+            font-size: 0.85rem;
+            color: var(--soft-brown);
+            opacity: 0.8;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .nav-link {
+                display: none;
+            }
+
+            .step {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .whats-inside-list li {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .item-name {
+                min-width: auto;
+            }
+
+            .founder-section {
+                margin-left: 16px;
+                margin-right: 16px;
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav class="nav">
+        <a href="/" class="logo">Butter & Crust</a>
+        <div class="nav-right">
+            <a href="/pages/about-us" class="nav-link">About</a>
+            <a href="/pages/faqs" class="nav-link">FAQs</a>
+            <a href="/products/morning-bundle" class="nav-cta">Build a bundle</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-doodle">
+            <svg width="80" height="60" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Hand-drawn croissant -->
+                <path d="M10 35 Q20 20 40 25 Q60 30 70 35 Q65 45 40 42 Q15 40 10 35" stroke="#C4913F" stroke-width="2" fill="#F5E6C8" stroke-linecap="round"/>
+                <path d="M20 28 Q25 32 30 28" stroke="#C4913F" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M35 27 Q40 32 45 27" stroke="#C4913F" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M50 29 Q55 34 60 30" stroke="#C4913F" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <!-- Steam lines -->
+                <path d="M30 15 Q32 10 30 5" stroke="#C4913F" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+                <path d="M40 12 Q42 7 40 2" stroke="#C4913F" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+                <path d="M50 15 Q52 10 50 5" stroke="#C4913F" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+            </svg>
+        </div>
+        <h1>Proper breakfast, delivered before you wake up</h1>
+        <p class="hero-sub">
+            Fresh bread, pastries, bagels, eggs, and all the good stuff—left at your door before 9am every Saturday (or Sunday). You stay in bed. We'll handle the rest.
+        </p>
+        <a href="/products/morning-bundle" class="hero-cta">Build your weekend bundle</a>
+        <p class="hero-note">Takes 2 mins · Skip or cancel anytime · London only (for now)</p>
+    </section>
+
+    <!-- Divider -->
+    <div class="divider">
+        <svg width="120" height="20" viewBox="0 0 120 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 10 Q30 0 60 10 Q90 20 120 10" stroke="#E8DDD0" stroke-width="2" fill="none"/>
+        </svg>
+    </div>
+
+    <!-- How it works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>Honestly, it's dead simple</h2>
+            </div>
+
+            <div class="step">
+                <svg class="step-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="24" r="22" stroke="#C4913F" stroke-width="2" fill="#FDF8F0"/>
+                    <path d="M14 24 L20 30 L34 16" stroke="#C4913F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="step-content">
+                    <h3>Pick what you fancy</h3>
+                    <p>Sourdough, croissants, bagels, eggs, coffee, salmon... whatever makes your ideal Saturday morning. Build it once, tweak it whenever.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <svg class="step-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="24" r="22" stroke="#C4913F" stroke-width="2" fill="#FDF8F0"/>
+                    <circle cx="24" cy="28" r="10" stroke="#C4913F" stroke-width="2" fill="none"/>
+                    <circle cx="24" cy="28" r="3" fill="#C4913F"/>
+                    <path d="M18 16 L30 16" stroke="#C4913F" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M20 12 L28 12" stroke="#C4913F" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div class="step-content">
+                    <h3>We pedal it over</h3>
+                    <p>Everything gets picked up fresh from local bakeries and packed up carefully. Then one of our riders bikes it to your door. No vans, no fuss.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <svg class="step-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="24" r="22" stroke="#C4913F" stroke-width="2" fill="#FDF8F0"/>
+                    <path d="M16 32 L16 20 L24 14 L32 20 L32 32 L16 32" stroke="#C4913F" stroke-width="2" fill="none" stroke-linejoin="round"/>
+                    <rect x="21" y="26" width="6" height="6" stroke="#C4913F" stroke-width="2" fill="none"/>
+                </svg>
+                <div class="step-content">
+                    <h3>It's waiting when you wake up</h3>
+                    <p>Before 9am, your bundle's tucked somewhere safe outside. Kettle on, table set, weekend started. That's genuinely it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What's in it -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <h2>What can you get?</h2>
+                <p>Most people start with bread and pastries, then add bits each week until it becomes their thing.</p>
+            </div>
+
+            <ul class="whats-inside-list">
+                <li>
+                    <span class="item-name">Bread</span>
+                    <span class="item-desc">Sourdough, seeded, brioche. The sort that actually lasts the week and makes toast worth eating.</span>
+                </li>
+                <li>
+                    <span class="item-name">Pastries</span>
+                    <span class="item-desc">Croissants, pain au choc, plus whatever seasonal thing we're excited about that week. Flaky, buttery, gone too fast.</span>
+                </li>
+                <li>
+                    <span class="item-name">Bagels</span>
+                    <span class="item-desc">The surprise hit. People keep telling us they're the best in the UK. We just smile and nod.</span>
+                </li>
+                <li>
+                    <span class="item-name">Eggs & extras</span>
+                    <span class="item-desc">Free-range eggs, smoked salmon, baked beans, yoghurt pots, overnight oats. The full spread if you want it.</span>
+                </li>
+                <li>
+                    <span class="item-name">Coffee</span>
+                    <span class="item-desc">Great beans so your kitchen smells like a proper café. Non-negotiable for slow mornings, really.</span>
+                </li>
+                <li>
+                    <span class="item-name">Juice & bits</span>
+                    <span class="item-desc">Fresh OJ, preserves, proper butter, honey. The finishing touches that complete the table.</span>
+                </li>
+            </ul>
+
+            <div class="callout">
+                <div class="callout-icon">🥯</div>
+                <h3>Seriously though, the bagels</h3>
+                <p>We weren't going to make a fuss about them, but customers kept bringing them up. "Best bagels I've had in the UK" comes up a lot. Just saying.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Don't just take our word for it</h2>
+            </div>
+
+            <div class="testimonial">
+                <p class="testimonial-quote">"It's like having hotel breakfast at home. We look forward to it every Saturday—the kids race to the door."</p>
+                <p class="testimonial-author">— Sarah, East London</p>
+            </div>
+
+            <div class="testimonial">
+                <p class="testimonial-quote">"One less thing to think about on the weekend. It's just there, waiting. Exactly what I needed."</p>
+                <p class="testimonial-author">— Priya, Brixton</p>
+            </div>
+
+            <div class="testimonial">
+                <p class="testimonial-quote">"We live in a bit of a croissant desert. This sorts us out completely."</p>
+                <p class="testimonial-author">— James, Walthamstow</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promise -->
+    <section>
+        <div class="container">
+            <div class="promise-intro">
+                <h2>The boring but important stuff</h2>
+            </div>
+            <ul class="promise-list">
+                <li>Delivered before 9am, every week</li>
+                <li>Left somewhere safe (you tell us where)</li>
+                <li>Skip weeks whenever you want</li>
+                <li>Change your bundle week to week</li>
+                <li>Cancel anytime, no awkward emails</li>
+                <li>Something wrong? We fix it, fast</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Founder note -->
+    <div class="container">
+        <div class="founder-section">
+            <h2>Quick hello from us 👋</h2>
+            <p>
+                We started this because weekends kept disappearing into errands. The bakery queue. The Sainsbury's run. The "we're out of eggs again" moment at 9am.
+            </p>
+            <p>
+                We wanted mornings that felt like proper mornings—slow, everyone around the table, nobody rushing anywhere. So we built this thing.
+            </p>
+            <p>
+                It's not complicated. Just breakfast, from brilliant local bakeries, delivered before you're even awake.
+            </p>
+            <p class="founder-sig">— Ollie & the B&C team</p>
+        </div>
+    </div>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <h2>Fancy a better Saturday?</h2>
+        <p>Build your bundle in about 2 minutes. We deliver this weekend.</p>
+        <a href="/products/morning-bundle" class="final-cta-btn">Let's do it →</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">Butter & Crust</div>
+        <ul class="footer-links">
+            <li><a href="/pages/about-us">About us</a></li>
+            <li><a href="/pages/service-area">Delivery areas</a></li>
+            <li><a href="/pages/faqs">FAQs</a></li>
+            <li><a href="mailto:hello@butterandcrust.com">Say hello</a></li>
+        </ul>
+        <p class="footer-tagline">Fresh bread, good pastries, slow weekends. Made in London.</p>
+    </footer>
+
+</body>
+</html>
